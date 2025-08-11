@@ -12,7 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends MasterActivity {
     private static final String TAG = "MainActivity";
     protected TextView tVDisplay;
     private Button btnStart, btnPause, btnStop;

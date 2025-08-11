@@ -6,7 +6,7 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class StopWatchAsyncTask extends AsyncTask<Integer, Integer, Void> {
-
+    private static final String TAG = "StopWatchAsyncTask";
     private AtomicBoolean isRunning = new AtomicBoolean(true);
     private AtomicBoolean isPaused = new AtomicBoolean(false);
     private int seconds = 0;
