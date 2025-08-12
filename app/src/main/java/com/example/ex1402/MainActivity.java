@@ -30,9 +30,10 @@ public class MainActivity extends MasterActivity {
     }
 
     public void start(View view) {
-        if (stopWatchTask == null || stopWatchTask.getStatus() == AsyncTask.Status.FINISHED) {
+        if (stopWatchTask == null ||
+                stopWatchTask.getStatus() == AsyncTask.Status.FINISHED) {
             stopWatchTask = new StopWatchAsyncTask(this);
-            stopWatchTask.execute(0);
+            stopWatchTask.execute();
             btnStart.setEnabled(false);
             btnStop.setEnabled(true);
             btnPause.setEnabled(true);
