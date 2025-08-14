@@ -21,7 +21,7 @@ public class ThreadActivity extends MasterActivity {
     private Runnable stopWatchRunnable;
     private Handler handler = new Handler(Looper.getMainLooper());
     private boolean isPaused = false;
-    private int seconds = 0;
+    private int seconds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,13 +38,14 @@ public class ThreadActivity extends MasterActivity {
     public void startTh(View view) {
         if (stopWatchThread == null || !stopWatchThread.isAlive()) {
             seconds = 0;
-            isPaused = false;
             stopWatchRunnable = createStopWatchRunnable();
             stopWatchThread = new Thread(stopWatchRunnable);
             stopWatchThread.start();
+            isPaused = false;
             btnThStart.setEnabled(false);
             btnThStop.setEnabled(true);
-            btnThPause.setEnabled(true);        }
+            btnThPause.setEnabled(true);
+        }
     }
 
     public void pauseTh(View view) {
@@ -67,23 +68,43 @@ public class ThreadActivity extends MasterActivity {
     }
 
     private Runnable createStopWatchRunnable() {
-        return () -> {
-            try {
-                while (!Thread.currentThread().isInterrupted()) {
-                    if (!isPaused) {
-                        seconds++;
-                        // עדכון UI דרך Handler
-                        handler.post(() -> {
-                            int minutes = seconds / 60;
-                            int secs = seconds % 60;
-                            tVThDisplay.setText(String.format("%02d:%02d", minutes, secs));
-                        });
+        Runnable tsk = new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    while (!Thread.currentThread().isInterrupted()) {
+                        Thread.sleep(1000);
+                        if (!isPaused) {
+                            seconds++;
+                            handler.post(() -> {    // עדכון ה- UI דרך Handler
+                                int minutes = seconds / 60;
+                                int secs = seconds % 60;
+                                tVThDisplay.setText(String.format("%02d:%02d", minutes, secs));
+                            });
+                        }
                     }
-                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                 }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
             }
         };
+        return  tsk;
+//        return () -> {
+//            try {
+//                while (!Thread.currentThread().isInterrupted()) {
+//                    Thread.sleep(1000);
+//                    if (!isPaused) {
+//                        seconds++;
+//                        handler.post(() -> {    // עדכון ה- UI דרך Handler
+//                            int minutes = seconds / 60;
+//                            int secs = seconds % 60;
+//                            tVThDisplay.setText(String.format("%02d:%02d", minutes, secs));
+//                        });
+//                    }
+//                }
+//            } catch (InterruptedException e) {
+//                Thread.currentThread().interrupt();
+//            }
+//        };
     }
 }

@@ -6,12 +6,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
 public class MainActivity extends MasterActivity {
     private static final String TAG = "MainActivity";
     protected TextView tVDisplay;
@@ -28,6 +22,7 @@ public class MainActivity extends MasterActivity {
         btnPause = findViewById(R.id.btnPause);
         btnStop = findViewById(R.id.btnStop);
     }
+
 
     public void start(View view) {
         if (stopWatchTask == null ||
