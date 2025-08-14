@@ -5,7 +5,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-
+/**
+ * @author      Albert Levy albertschool2015@gmail.com
+ * @version     1.0
+ * @since       8/8/2025
+ * demo app for AsyncTask & Threads
+ */
 public class MainActivity extends MasterActivity {
     private static final String TAG = "MainActivity";
     protected TextView tVDisplay;
